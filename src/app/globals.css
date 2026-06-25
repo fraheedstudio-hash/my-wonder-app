@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Wonder Font ─────────────────────────────────────── */
+@font-face {
+  font-family: 'FatimahArabic';
+  src: url('/fonts/FatimahArabic-Bold.otf') format('opentype');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── CSS Variables ───────────────────────────────────── */
+:root {
+  --bg:         #0E1215;
+  --surf:       #141A1E;
+  --card:       #1C2428;
+  --card2:      #222C32;
+  --bord:       rgba(43,168,200,0.10);
+  --bord2:      rgba(43,168,200,0.20);
+  --bord3:      rgba(43,168,200,0.35);
+  --teal:       #2BA8C8;
+  --teal-l:     #5DC8E0;
+  --teal-d:     #1A7A94;
+  --teal-bg:    rgba(43,168,200,0.10);
+  --orange:     #E8943A;
+  --orange-l:   #F5B06A;
+  --orange-bg:  rgba(232,148,58,0.12);
+  --txt:        #EFF7FA;
+  --mut:        #7FA8B8;
+  --dim:        #2A3C44;
+  --green:      #1D9E75;
+  --green-bg:   rgba(29,158,117,0.12);
+  --red:        #D85A30;
+}
+
+/* ── Base ────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  direction: rtl;
+}
+
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'FatimahArabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--card); }
+::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--teal-d); }
+
+/* ── Selection ───────────────────────────────────────── */
+::selection { background: var(--teal); color: white; }
+
+/* ── Animations ──────────────────────────────────────── */
+@keyframes fadeIn    { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp   { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse     { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes spin      { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.animate-fade-in  { animation: fadeIn  0.3s ease-out; }
+.animate-slide-up { animation: slideUp 0.3s ease-out; }
+.animate-spin     { animation: spin 1s linear infinite; }
+
+/* ── Wonder Component Classes ────────────────────────── */
+.wonder-card {
+  background: var(--card);
+  border: 0.5px solid var(--bord);
+  border-radius: 12px;
+}
+
+.wonder-card-hover:hover {
+  border-color: var(--bord2);
+  transition: border-color 0.2s;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: white;
+  font-family: 'FatimahArabic', sans-serif;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 10px 22px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { background: var(--orange-l); }
+
+.btn-secondary {
+  background: var(--teal);
+  color: white;
+  font-family: 'FatimahArabic', sans-serif;
+  border-radius: 8px;
+  padding: 10px 22px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: var(--teal-l); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--teal-l);
+  border: 1.5px solid var(--teal);
+  font-family: 'FatimahArabic', sans-serif;
+  border-radius: 8px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-outline:hover { background: var(--teal-bg); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--mut);
+  border: 0.5px solid var(--bord2);
+  font-family: 'FatimahArabic', sans-serif;
+  border-radius: 7px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { color: var(--txt); border-color: var(--teal); }
+
+/* Input Fields */
+.wonder-input {
+  width: 100%;
+  background: var(--surf);
+  border: 0.5px solid var(--bord2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--txt);
+  font-family: 'FatimahArabic', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.wonder-input:focus { border-color: var(--teal); }
+.wonder-input::placeholder { color: var(--dim); }
+
+/* Badge */
+.wonder-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  border-radius: 20px;
+  padding: 4px 12px;
+}
+.wonder-badge-orange { background: var(--orange-bg); color: var(--orange); border: 0.5px solid rgba(232,148,58,0.3); }
+.wonder-badge-teal   { background: var(--teal-bg);   color: var(--teal-l);  border: 0.5px solid rgba(43,168,200,0.25); }
+.wonder-badge-green  { background: var(--green-bg);  color: var(--green);   border: 0.5px solid rgba(29,158,117,0.25); }
+
+/* Watermark overlay */
+.watermark-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: rgba(43,168,200,0.25);
+  letter-spacing: 3px;
+  transform: rotate(-20deg);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Upload zone */
+.upload-zone {
+  border: 2px dashed var(--bord2);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.upload-zone:hover, .upload-zone.active {
+  border-color: var(--teal);
+  background: var(--teal-bg);
+}
+
+/* Stars */
+.stars { color: var(--orange); letter-spacing: 2px; }
+
+/* Section divider */
+.section-divider { border-top: 0.5px solid var(--bord); }
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(90deg, var(--card) 25%, var(--card2) 50%, var(--card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Popup overlay */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  backdrop-filter: blur(4px);
+}
